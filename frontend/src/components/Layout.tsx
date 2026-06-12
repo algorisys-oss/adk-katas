@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { NavLink, Outlet } from "react-router-dom"
 import { CheckCircle2, Circle, Sparkles, KeyRound, KeyboardOff } from "lucide-react"
 import { useKataStore } from "@/store/useKataStore"
+import { ThemeToggle } from "@/components/ThemeToggle"
 import { cn } from "@/lib/utils"
 
 export function Layout() {
@@ -16,15 +17,18 @@ export function Layout() {
   return (
     <div className="flex h-screen overflow-hidden">
       <aside className="flex w-72 shrink-0 flex-col border-r bg-card">
-        <NavLink to="/" className="flex items-center gap-2 border-b px-4 py-4">
-          <Sparkles className="size-5 text-primary" />
-          <div>
-            <div className="font-semibold leading-tight">ADK Katas</div>
-            <div className="text-xs text-muted-foreground">
-              {done}/{katas.length || 9} complete
+        <div className="flex items-center justify-between gap-2 border-b px-4 py-3">
+          <NavLink to="/" className="flex items-center gap-2">
+            <Sparkles className="size-5 text-primary" />
+            <div>
+              <div className="font-semibold leading-tight">ADK Katas</div>
+              <div className="text-xs text-muted-foreground">
+                {done}/{katas.length || 9} complete
+              </div>
             </div>
-          </div>
-        </NavLink>
+          </NavLink>
+          <ThemeToggle />
+        </div>
 
         <nav className="flex-1 overflow-auto p-2">
           {katas.map((k) => {
