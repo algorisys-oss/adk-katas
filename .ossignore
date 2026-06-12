@@ -1,0 +1,23 @@
+# Paths removed from the snapshot before publishing to the OSS repo.
+# (Matched at the tree root; build/deps below are also git-ignored, listed for safety.)
+
+# Build artifacts & dependencies
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.venv/
+.adk/
+
+# Secrets / local env
+.env
+
+# Internal publishing tooling — not for the public repo
+scripts/
+.ossignore
+
+# Assistant / editor / OS cruft (none expected; excluded defensively)
+.claude/
+CLAUDE.md
+TODO.md
+.DS_Store
