@@ -1,8 +1,5 @@
 # Working notes for this repo
 
-> This file is **local-only**. `.ossignore` strips it (and `scripts/`, `.ossignore`,
-> `.env`, build/deps) from the snapshot published to the public OSS repo.
-
 ## What this is
 Interactive katas for learning Google's **Agent Development Kit (ADK 2.2.0)**.
 A single source of truth — `kata_content.py` — drives three surfaces:
@@ -21,17 +18,12 @@ After editing `kata_content.py`, regenerate notebooks: `uv run python generate_k
    legitimate subject matter and is fine.)
 2. **Never add AI co-author trailers to commits.** No `Co-Authored-By:` lines, no
    "Generated with …". Keep commit messages plain and human.
-3. **Never commit secrets.** The real `GOOGLE_API_KEY` lives in `.env` (git-ignored
-   and in `.ossignore`). Only `.env.example` is tracked.
+3. **Never commit secrets.** The real `GOOGLE_API_KEY` lives in `.env` (git-ignored).
+   Only `.env.example` is tracked.
 4. **Use the latest ADK and libraries** (currently `google-adk` 2.2.0).
 
-## Publishing flow
-The OSS mirror is `https://github.com/algorisys-oss/adk-katas`.
-```bash
-./scripts/publish-oss.sh          # dry-run: prints the cleaned tree, pushes nothing
-./scripts/publish-oss.sh --push   # snapshot HEAD, strip .ossignore paths, push one clean commit
-```
-The script publishes a fresh single-commit snapshot — local git history never leaves.
+## Repository
+The public repo is `https://github.com/algorisys-oss/adk-katas`. Push to it directly.
 
 ## Run
 ```bash
